@@ -32,9 +32,10 @@ async def avocado(avocado : AvocadoSchema):
 
     scaled = scaler.transform([features])
     pred = model.predict(scaled)[0]
-    # broba = model.predict_proba(scaled)[0][1]
+    proba = model.predict_proba(scaled)[0][1]
 
-    return {"pred " : pred}
+    return {"pred " : pred,
+            "вероятность" : f'{round(proba) * 100} % '}
 
 
 if __name__ == '__main__':
